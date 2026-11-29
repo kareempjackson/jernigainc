@@ -22,6 +22,15 @@ const NAV = 80;
 const GROW = 1.05;
 const HOLD = 1.5;
 const DOCK = 0.6;
+/**
+ * The navigation bar slides away over the last part of the growth, so the
+ * film ends up filling the whole screen, and returns once the hold is over.
+ * Both as fractions: of GROW, and of a screen after HOLD.
+ */
+const NAV_OUT_FROM = 0.45;
+const NAV_BACK = 0.3;
+/** Read by the bar (components/nav-bar.tsx): 0 in place, 1 fully away. */
+const NAV_HIDE = "--nav-hide";
 /** The inline card's shape (1192 × 620 in the design). */
 const CARD_RATIO = 1.92;
 /** Where the docked film lands; rendered by components/who-we-are.tsx. */
@@ -62,7 +71,6 @@ export function FilmScroll({
   title,
   body,
   filmTitle,
-  meta,
   src,
   poster,
   captions,
@@ -71,8 +79,6 @@ export function FilmScroll({
   title: string[];
   body: string;
   filmTitle: string;
-  /** Small chip in the corner, e.g. "2:14 · Captions on". */
-  meta?: string;
   src?: string;
   poster?: string;
   /** WebVTT captions track. */
@@ -84,7 +90,7 @@ export function FilmScroll({
   const frame = useRef<HTMLDivElement>(null);
   const intro = useRef<HTMLDivElement>(null);
   const cue = useRef<HTMLParagraphElement>(null);
-  const chrome = useRef<HTMLDivElement>(null);
+  const caption = useRef<HTMLDivElement>(null);
   const playMark = useRef<HTMLSpanElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [playerOpen, setPlayerOpen] = useState(false);
@@ -111,7 +117,18 @@ export function FilmScroll({
       const home = box.getBoundingClientRect();
       const vw = home.width;
       const vh = home.height;
-      const full: Rect = { x: 0, y: 0, w: vw, h: vh };
+      // How far the navigation bar has slid away. The film takes the room
+      // it leaves, so at full size it covers the screen edge to edge.
+      const navAway =
+        clamp((time / GROW - NAV_OUT_FROM) / (1 - NAV_OUT_FROM)) *
+        (1 - clamp((time - HOLD) / NAV_BACK));
+      document.documentElement.style.setProperty(NAV_HIDE, String(navAway));
+      const full: Rect = {
+        x: 0,
+        y: -NAV * navAway,
+        w: vw,
+        h: vh + NAV * navAway,
+      };
 
       // The card: the largest 1.92:1 rectangle that fits the stage area.
       const space = area.getBoundingClientRect();
@@ -160,7 +177,12 @@ export function FilmScroll({
       const fade = String(1 - clamp(time / 0.6));
       if (intro.current) intro.current.style.opacity = fade;
       if (cue.current) cue.current.style.opacity = fade;
-      if (chrome.current) chrome.current.style.opacity = fade;
+      // The film's title appears once it fills the screen, and leaves with it.
+      if (caption.current) {
+        caption.current.style.opacity = String(
+          clamp((time / GROW - 0.85) / 0.15) * (1 - clamp((time - HOLD) / 0.2)),
+        );
+      }
       // Without a film yet, the play mark stays so the frame still reads as one.
       if (playMark.current) playMark.current.style.opacity = src ? fade : "1";
 
@@ -198,6 +220,8 @@ export function FilmScroll({
     return () => {
       observer.disconnect();
       window.removeEventListener("resize", again);
+      // Never leave the bar hidden on the next page.
+      document.documentElement.style.removeProperty(NAV_HIDE);
     };
   }, [apply, measure, raw, t]);
 
@@ -238,10 +262,10 @@ export function FilmScroll({
           className="mx-auto grid w-full max-w-[1440px] shrink-0 items-end gap-x-16 gap-y-6 px-6 pb-8 pt-14 md:px-16 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:pt-[clamp(2rem,6svh,4.5rem)]"
         >
           <div>
-            <p className="type-eyebrow mb-4 font-normal text-blue-900/70">
+            <p className="mb-4 text-[10.5px] font-medium uppercase tracking-[0.14em] text-blue-900/60">
               {eyebrow}
             </p>
-            <h2 className="font-serif text-[clamp(2.25rem,min(5vw,7.5svh),4.5rem)] leading-[1.04] tracking-[-0.015em]">
+            <h2 className="font-serif text-[clamp(2rem,min(4.2vw,6.4svh),3.75rem)] leading-[1.04] tracking-[-0.015em]">
               {title.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -249,7 +273,9 @@ export function FilmScroll({
               ))}
             </h2>
           </div>
-          <p className="type-body max-w-md text-blue-900/75 lg:pb-2">{body}</p>
+          <p className="max-w-sm text-[15px] leading-[1.6] text-blue-900/75 lg:pb-2">
+            {body}
+          </p>
         </div>
 
         {/* The stage: the card sits here until the scroll takes over. With
@@ -293,19 +319,11 @@ export function FilmScroll({
                 </span>
               )}
 
-              <div ref={chrome}>
-                {meta && (
-                  <span className="absolute left-[6%] top-[8%] flex items-center gap-2 bg-white px-3 py-2 text-xs text-blue-900">
-                    <Glyph name="clock" size={13} />
-                    {meta}
-                  </span>
-                )}
-              </div>
               <span
                 ref={playMark}
-                className="pointer-events-none absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-lilac-200 text-blue-900 sm:size-24"
+                className="pointer-events-none absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-blue-900 shadow-[0_0_0_10px_rgb(255_255_255/0.18)]"
               >
-                <Glyph name="play" size={30} className="ml-1" />
+                <Glyph name="play" size={20} className="ml-0.5" />
               </span>
 
               {/* The whole film is the button. */}
@@ -324,17 +342,39 @@ export function FilmScroll({
           </div>
         </div>
 
+        {/* The film's title, shown while it fills the screen. It sits over the
+            film rather than inside it, because the film layer is scaled. */}
+        <div
+          ref={caption}
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden items-end justify-between motion-safe:flex gap-6 bg-gradient-to-t from-navy-900/70 to-transparent px-6 pb-8 pt-28 text-white opacity-0 md:px-16 md:pb-10"
+        >
+          <span>
+            <span className="block text-[10.5px] font-medium uppercase tracking-[0.14em] text-white/70">
+              Now playing
+            </span>
+            <span className="mt-1.5 block font-serif text-[clamp(1.25rem,2vw,1.75rem)] leading-tight tracking-[-0.01em]">
+              {filmTitle}
+            </span>
+          </span>
+          {src && (
+            <span className="flex h-10 shrink-0 items-center gap-2.5 border border-white/50 px-4 text-[13px] font-medium tracking-[0.02em]">
+              <Glyph name="play" size={11} />
+              Play with sound
+            </span>
+          )}
+        </div>
+
         <p
           ref={cue}
           aria-hidden="true"
-          className="hidden shrink-0 pb-6 pt-5 text-center text-sm text-blue-900/70 motion-safe:block"
+          className="hidden shrink-0 pb-6 pt-5 text-center text-[10.5px] font-medium uppercase tracking-[0.14em] text-blue-900/60 motion-safe:block"
         >
           Scroll to expand
           <svg
             viewBox="0 0 10 6"
-            width={12}
-            height={7}
-            className="mx-auto mt-1.5"
+            width={10}
+            height={6}
+            className="bob mx-auto mt-2"
           >
             <path
               d="M1 1l4 4 4-4"

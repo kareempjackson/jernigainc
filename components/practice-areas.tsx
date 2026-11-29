@@ -1,6 +1,6 @@
 import { homeDefaults, type HomeContent } from "@/content/home";
 import type { ReactNode } from "react";
-import { Flower, Logo, Mark, Photo } from "@/components/brand";
+import { Flower, Mark, Photo } from "@/components/brand";
 import { Glyph } from "@/components/icons";
 import { CountUp, Parallax } from "@/components/motion";
 
@@ -102,7 +102,12 @@ export function PracticeAreas({
 
           {/* Headline numbers */}
           <div className="flex flex-col items-center bg-navy-100 px-8 py-8 text-blue-900 sm:px-10">
-            <Logo width={84} colorClass="bg-blue-900" />
+            {/* The tree mark (public/icons/mark.svg), tinted to the card's ink */}
+            <span
+              role="img"
+              aria-label="Jernigan & Associates"
+              className="block h-12 w-[43px] bg-blue-900 [mask:url(/icons/mark.svg)_center/contain_no-repeat]"
+            />
             <dl className="my-10 w-full space-y-5 lg:my-auto lg:py-10">
               {c.stats.map((stat, i) => (
                 <StatPill

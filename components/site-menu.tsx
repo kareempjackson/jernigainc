@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -113,17 +113,19 @@ export function SiteMenu({
   nav,
   menu,
   social,
+  pathname,
 }: {
   nav: NavItem[];
   menu: SiteContent["menu"];
   social: { label: string; href: string }[];
+  /** The page being viewed, or "" while that is not yet known. */
+  pathname: string;
 }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   // The overlay is attached to <body> from the first time the menu is opened.
   const [mounted, setMounted] = useState(false);
   const item = nav[active] ?? nav[0];
-  const pathname = usePathname();
   /** The item for the page being viewed; it stays marked while others are hovered. */
   const current = currentItem(nav, pathname);
 

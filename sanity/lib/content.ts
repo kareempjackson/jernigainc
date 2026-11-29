@@ -4,6 +4,11 @@ import { capabilitiesDefaults } from "@/content/capabilities";
 import { contactDefaults } from "@/content/contact";
 import { homeDefaults } from "@/content/home";
 import { articleDefaults, insightsDefaults } from "@/content/insights";
+import {
+  accessibilityDefaults,
+  privacyDefaults,
+  termsDefaults,
+} from "@/content/legal";
 import { psychologistDefaults } from "@/content/psychologist";
 import { serviceDefaults } from "@/content/services";
 import { siteDefaults } from "@/content/site";
@@ -44,6 +49,12 @@ export const getCapabilities = single("capabilitiesPage", capabilitiesDefaults);
 export const getWhoWeServe = single("whoWeServePage", whoWeServeDefaults);
 export const getContact = single("contactPage", contactDefaults);
 export const getInsights = single("insights", insightsDefaults);
+export const getPrivacy = single("privacyPage", privacyDefaults);
+export const getTerms = single("termsPage", termsDefaults);
+export const getAccessibility = single(
+  "accessibilityPage",
+  accessibilityDefaults,
+);
 
 /** All practice areas, in menu order. */
 export async function getServices() {
