@@ -72,6 +72,7 @@ export function NavBar({
   menu,
   social,
   mega,
+  pathname,
 }: {
   /** The links shown in the bar itself. */
   barNav: NavItem[];
@@ -81,6 +82,8 @@ export function NavBar({
   social: { label: string; href: string }[];
   /** Content of the three large dropdowns. */
   mega: MegaMenuData;
+  /** The page being viewed, or "" while that is not yet known. */
+  pathname: string;
 }) {
   const { scrollY } = useScroll();
   const progress = useSpring(
@@ -106,7 +109,7 @@ export function NavBar({
 
   // The link for the page being viewed. Worked out from the full menu, which
   // knows that Our team and Capabilities sit under About.
-  const currentHref = nav[currentItem(nav, usePathname())]?.href;
+  const currentHref = nav[currentItem(nav, pathname)]?.href;
 
   const router = useRouter();
   /** True from a click on a dropdown link until the pointer leaves the item. */
@@ -159,12 +162,16 @@ export function NavBar({
       >
         {menu.ctaLabel}
       </Link>
-      <SiteMenu nav={nav} menu={menu} social={social} />
+      <SiteMenu nav={nav} menu={menu} social={social} pathname={pathname} />
     </>
   );
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-blue-900 text-white">
+    <header
+      // Slides up out of the way while the film fills the screen
+      // (--nav-hide is set by components/film-scroll.tsx).
+      className="sticky top-0 z-30 border-b border-white/10 bg-blue-900 text-white [transform:translateY(calc(var(--nav-hide,0)*-101%))]"
+    >
       <div className="mx-auto flex h-20 max-w-[1440px] items-center px-6 md:px-16">
         <Link href="/" aria-label="Jernigan & Associates, home">
           <Logo width={104} />
@@ -291,4 +298,16 @@ export function NavBar({
       </div>
     </header>
   );
+}
+
+/**
+ * The navigation bar with the current page marked. Reading the address makes
+ * this wait wherever the address is not known in advance (a service or
+ * article page being prepared ahead of time), so it is rendered inside
+ * <Suspense> with a plain <NavBar> to show meanwhile: see site-header.tsx.
+ */
+export function CurrentNavBar(
+  props: Omit<React.ComponentProps<typeof NavBar>, "pathname">,
+) {
+  return <NavBar {...props} pathname={usePathname()} />;
 }

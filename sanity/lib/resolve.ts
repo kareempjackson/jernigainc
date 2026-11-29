@@ -35,7 +35,19 @@ function template(items: unknown[]): unknown {
 export function resolve<T>(defaults: T, value: unknown, fill = true): T {
   if (defaults === null) {
     if (isObj(value) && value.asset) {
-      return urlFor(value).auto("format").url() as T;
+      const image = urlFor(value).auto("format");
+      // A hotspot set in the Studio travels in the address (fp-x, fp-y), so
+      // a frame that crops the photo can keep that point in view. See
+      // `focalPoint` in ./image.
+      const spot = value.hotspot;
+      if (
+        isObj(spot) &&
+        typeof spot.x === "number" &&
+        typeof spot.y === "number"
+      ) {
+        return image.focalPoint(spot.x, spot.y).url() as T;
+      }
+      return image.url() as T;
     }
     return (typeof value === "string" && value ? value : null) as T;
   }

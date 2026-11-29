@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Glyph, type GlyphName, isGlyph } from "@/components/icons";
+import { focalPoint } from "@/sanity/lib/image";
 
 const LOGO_SRC = "/logo/jernigan-logo-white.png";
 const LOGO_RATIO = 325 / 183;
@@ -133,15 +134,29 @@ export function Photo({
   alt = "",
   slot,
   sizes = "100vw",
+  position,
 }: {
   src?: string;
   alt?: string;
   /** What belongs here, shown while there is no image. */
   slot: string;
   sizes?: string;
+  /**
+   * Which part of the photo to keep when the frame crops it, as a CSS
+   * `object-position` (e.g. "50% 0%" for the top). A hotspot set on the
+   * image in the Studio takes precedence.
+   */
+  position?: string;
 }) {
   return src ? (
-    <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      sizes={sizes}
+      className="object-cover"
+      style={{ objectPosition: focalPoint(src, position) }}
+    />
   ) : (
     <span className="absolute left-4 right-4 top-4 text-xs opacity-60">
       Photo slot · {slot}

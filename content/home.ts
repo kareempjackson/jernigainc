@@ -14,7 +14,10 @@ export const homeDefaults = {
     primaryHref: "/work",
     secondaryLabel: "Watch the film",
     secondaryHref: "#film",
+    /** The photograph in the frame. Until one is uploaded, the bloom pattern shows. */
     image: IMAGE,
+    /** Describes the photograph for people who cannot see it. */
+    imageAlt: "",
     timeline: [
       { when: "2008", what: "Founded in Atlanta" },
       { when: "2008–2026", what: "Expanded nationally" },
@@ -60,7 +63,10 @@ export const homeDefaults = {
     body: "Workshops, keynotes and long-term partnerships with schools, health systems, agencies and associations. Press play to see how we show up.",
     filmTitle: "Inside a Jernigan workshop",
     meta: "2:14 · Captions on",
-    /** Address of the video file (e.g. an .mp4). Empty until the film exists. */
+    /**
+     * Address of the video file. In the Studio this field has an "Upload
+     * film" button that sends the file to Cloudflare R2 and fills this in.
+     */
     videoUrl: "",
     poster: IMAGE,
   },

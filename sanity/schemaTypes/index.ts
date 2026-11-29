@@ -4,6 +4,11 @@ import { capabilitiesDefaults } from "../../content/capabilities";
 import { contactDefaults } from "../../content/contact";
 import { homeDefaults } from "../../content/home";
 import { articleDefaults, insightsDefaults } from "../../content/insights";
+import {
+  accessibilityDefaults,
+  privacyDefaults,
+  termsDefaults,
+} from "../../content/legal";
 import { psychologistDefaults } from "../../content/psychologist";
 import { serviceDefaults } from "../../content/services";
 import { siteDefaults } from "../../content/site";
@@ -41,6 +46,14 @@ export const singletons = [
     name: "insights",
     title: "Research & insights sections",
     defaults: insightsDefaults,
+  },
+  // The policy pages linked from the foot of every page.
+  { name: "privacyPage", title: "Privacy page", defaults: privacyDefaults },
+  { name: "termsPage", title: "Terms page", defaults: termsDefaults },
+  {
+    name: "accessibilityPage",
+    title: "Accessibility page",
+    defaults: accessibilityDefaults,
   },
 ] as const;
 

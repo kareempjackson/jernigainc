@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { Glyph } from "@/components/icons";
 import type { MegaMenuData } from "@/components/mega-menus";
-import { NavBar } from "@/components/nav-bar";
+import { CurrentNavBar, NavBar } from "@/components/nav-bar";
 import type { SiteContent } from "@/content/site";
 
 export type NavItem = {
@@ -39,6 +40,7 @@ export function SiteHeader({
   /** Pass `null` to hide the strip. */
   announcement?: Announcement | null;
 }) {
+  const bar = { barNav: nav, nav, menu, social, mega };
   return (
     <>
       {announcement && (
@@ -55,7 +57,12 @@ export function SiteHeader({
           </div>
         </div>
       )}
-      <NavBar barNav={nav} nav={nav} menu={menu} social={social} mega={mega} />
+      {/* Marking the current page needs the address, which is not known when
+          a service or article page is prepared ahead of time. Until it is,
+          the same bar is shown with nothing marked. */}
+      <Suspense fallback={<NavBar {...bar} pathname="" />}>
+        <CurrentNavBar {...bar} />
+      </Suspense>
     </>
   );
 }

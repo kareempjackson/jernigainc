@@ -32,11 +32,16 @@ export function Founder({
                 src={imageSrc}
                 alt={imageAlt ?? c.name}
                 slot="Founder portrait, plain light backdrop"
+                // A tall portrait in a shorter frame: keep the head, crop the feet.
+                position="50% 0%"
                 sizes="(min-width: 1024px) 35vw, 100vw"
               />
             </div>
             <div
-              className="absolute right-0 top-[8%] lg:right-[-27%]"
+              // Hangs off the portrait's right edge, clear of the face. Placed by its
+              // left edge so the overlap stays the same whatever the chip's width;
+              // on narrower screens it drops to shoulder height instead.
+              className="absolute right-0 top-[36%] lg:left-[62%] lg:right-auto xl:left-[76%] xl:top-[8%]"
               data-reveal="pop"
               style={{ "--delay": "1100ms" } as CSSProperties}
             >

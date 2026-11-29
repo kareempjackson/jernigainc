@@ -11,13 +11,11 @@ export function InTheRoom({
   videoSrc,
   posterSrc,
   captionsSrc,
-  meta,
 }: {
   content?: HomeContent["film"];
   videoSrc?: string;
   posterSrc?: string;
   captionsSrc?: string;
-  meta?: string;
 }) {
   return (
     <FilmScroll
@@ -25,7 +23,6 @@ export function InTheRoom({
       title={c.title}
       body={c.body}
       filmTitle={c.filmTitle}
-      meta={meta ?? c.meta}
       src={videoSrc ?? (c.videoUrl || undefined)}
       poster={posterSrc ?? c.poster ?? undefined}
       captions={captionsSrc}

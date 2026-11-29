@@ -1,5 +1,6 @@
 import { homeDefaults, type HomeContent } from "@/content/home";
 import Image from "next/image";
+import { focalPoint } from "@/sanity/lib/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import {
@@ -19,7 +20,7 @@ import { Glyph, isGlyph } from "@/components/icons";
 export function Hero({
   content: c = homeDefaults.hero,
   imageSrc,
-  imageAlt = "",
+  imageAlt,
   className = "",
 }: {
   content?: HomeContent["hero"];
@@ -29,6 +30,7 @@ export function Hero({
   className?: string;
 }) {
   imageSrc = imageSrc ?? c.image ?? undefined;
+  imageAlt = imageAlt ?? c.imageAlt;
   const timeline = c.timeline.map((t) => [t.when, t.what] as const);
   return (
     <section
@@ -111,6 +113,10 @@ export function Hero({
                 priority
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
+                // The frame is nearly square and its top-left corner sits
+                // under the data chips, so a wide photo is held towards its
+                // right unless a hotspot in the Studio says otherwise.
+                style={{ objectPosition: focalPoint(imageSrc, "90% 50%") }}
               />
             ) : (
               <BloomGrid
