@@ -28,10 +28,28 @@ const inter = localFont({
   display: "swap",
 });
 
+const OG_IMAGE = "/Jernigan_OG_1200x630.gif";
+
 export const metadata: Metadata = {
   title: "Jernigan & Associates",
   description:
     "Psychological and educational consulting since 2008. Research led, culturally embedded work, built with your people.",
+  // The picture shown when a link to the site is shared. Pages set their own
+  // title and description; all of them share this image.
+  openGraph: {
+    type: "website",
+    siteName: "Jernigan & Associates",
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Jernigan & Associates",
+        type: "image/gif",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
