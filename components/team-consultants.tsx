@@ -1,4 +1,5 @@
 import { teamDefaults, type TeamContent } from "@/content/team";
+import { focalCenter } from "@/sanity/lib/image";
 import Image from "next/image";
 
 type Consultant = {
@@ -7,7 +8,7 @@ type Consultant = {
   bio: string;
   /** Name band colour (a bg-* class). */
   tone: string;
-  /** A file under /public. Until it exists the card shows initials. */
+  /** The headshot's address. Until there is one the card shows initials. */
   imageSrc?: string;
 };
 
@@ -65,6 +66,8 @@ export function TeamConsultants({
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover"
+                    // Centre the face in the 10:11 frame (see aspect-[10/11] above).
+                    style={{ objectPosition: focalCenter(imageSrc, 10 / 11) }}
                   />
                 ) : (
                   <>

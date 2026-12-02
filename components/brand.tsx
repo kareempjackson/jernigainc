@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Glyph, type GlyphName, isGlyph } from "@/components/icons";
-import { focalPoint } from "@/sanity/lib/image";
+import { focalCenter, focalPoint } from "@/sanity/lib/image";
 
 const LOGO_SRC = "/logo/jernigan-logo-white.png";
 const LOGO_RATIO = 325 / 183;
@@ -135,6 +135,7 @@ export function Photo({
   slot,
   sizes = "100vw",
   position,
+  frame,
 }: {
   src?: string;
   alt?: string;
@@ -147,6 +148,11 @@ export function Photo({
    * image in the Studio takes precedence.
    */
   position?: string;
+  /**
+   * The frame's width / height. When given, a hotspot is centred in the
+   * frame rather than only leaned towards (see `focalCenter`).
+   */
+  frame?: number;
 }) {
   return src ? (
     <Image
@@ -155,7 +161,11 @@ export function Photo({
       fill
       sizes={sizes}
       className="object-cover"
-      style={{ objectPosition: focalPoint(src, position) }}
+      style={{
+        objectPosition: frame
+          ? focalCenter(src, frame, position)
+          : focalPoint(src, position),
+      }}
     />
   ) : (
     <span className="absolute left-4 right-4 top-4 text-xs opacity-60">

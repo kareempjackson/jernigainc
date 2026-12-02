@@ -7,7 +7,7 @@ type TeamMember = {
   name: string;
   role: string;
   href: string;
-  /** A file under /public. Black-and-white portraits. */
+  /** The portrait's address. */
   imageSrc?: string;
   /** Shown on hover. */
   bio?: string;
@@ -16,7 +16,7 @@ type TeamMember = {
   tone: string;
 };
 
-/** "The people behind the work": four portraits and the bloom strip. */
+/** "The people behind the work": the team's portraits and the bloom strip. */
 export function Team({
   content: c = homeDefaults.team,
 }: {
@@ -59,18 +59,26 @@ export function Team({
         </div>
 
         <ul
-          className="mt-16 grid gap-4 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4"
+          className={`mt-16 grid gap-4 sm:grid-cols-2 lg:mt-24 ${
+            members.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"
+          }`}
           data-reveal="group"
         >
           {members.map((member, i) => (
             <li key={`${member.name}-${i}`}>
               {/* On hover the photo zooms and a short bio slides up. */}
               <div className="group relative aspect-[4/5] overflow-hidden bg-paper-300 text-blue-900">
-                <div className="absolute inset-0 transition-transform duration-200 ease-out group-hover:scale-[1.04]">
+                {/* The photo fills the space above the name plate (about 6rem
+                    tall), so the plate never covers a face. */}
+                <div className="absolute inset-x-0 bottom-24 top-0 transition-transform duration-200 ease-out group-hover:scale-[1.04]">
                   <Photo
                     src={member.imageSrc}
                     alt={member.name}
-                    slot="Team portrait, black and white"
+                    slot="Team portrait"
+                    // Tall portraits keep the head; a hotspot is centred in
+                    // the photo area, which is a little wider than it is tall.
+                    position="50% 0%"
+                    frame={1.1}
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   />
                 </div>
@@ -80,7 +88,7 @@ export function Team({
                   className="absolute inset-0"
                 />
                 <div
-                  className={`pointer-events-none absolute bottom-0 left-0 w-[85%] px-6 py-5 ${member.tone}`}
+                  className={`pointer-events-none absolute inset-x-0 bottom-0 min-h-24 py-5 pl-6 pr-14 ${member.tone}`}
                 >
                   <p className="font-medium leading-snug">{member.name}</p>
                   <p className="mt-1 text-xs text-blue-900/75">{member.role}</p>

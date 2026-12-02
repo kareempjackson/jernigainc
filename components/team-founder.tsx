@@ -1,11 +1,12 @@
 import { teamDefaults, type TeamContent } from "@/content/team";
+import { focalPoint } from "@/sanity/lib/image";
 import Image from "next/image";
 import { BlockButton, Chip, Tag } from "@/components/brand";
 import { Glyph } from "@/components/icons";
 
 /**
- * Our team page: the founder profile (the page's `#founder` target). Pass
- * `imageSrc` (a cut-out portrait under /public).
+ * Our team page: the founder profile (the page's `#founder` target). The
+ * portrait fills its frame, cropped from the top unless a hotspot is set.
  */
 export function TeamFounder({
   content: c = teamDefaults.founder,
@@ -30,11 +31,13 @@ export function TeamFounder({
                 alt={imageAlt}
                 fill
                 sizes="(min-width: 1024px) 460px, 100vw"
-                className="object-contain object-bottom"
+                className="object-cover"
+                // A tall portrait in a shorter frame: keep the head, crop the feet.
+                style={{ objectPosition: focalPoint(imageSrc, "50% 0%") }}
               />
             ) : (
               <span className="absolute left-4 right-4 top-4 text-xs opacity-60">
-                Photo slot · Founder portrait, cut out
+                Photo slot · Founder portrait
               </span>
             )}
             <div className="absolute bottom-7 left-4">
