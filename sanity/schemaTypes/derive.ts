@@ -10,6 +10,7 @@ import { glyphNames } from "../../components/icons";
  *   object[]          → list of items with the same fields
  *   null              → image
  *   key named `icon`  → a pick-list of the site's icons
+ *   `articles: []`    → a list chosen from the articles that already exist
  */
 
 type Field = Record<string, unknown>;
@@ -62,6 +63,24 @@ function fieldOf(name: string, value: unknown): Field {
     return value.length > 80
       ? { ...base, type: "text", rows: 4 }
       : { ...base, type: "string" };
+  }
+  if (name === "articles" && Array.isArray(value) && value.length === 0) {
+    return {
+      ...base,
+      type: "array",
+      description:
+        "Choose up to four published articles, in the order to show them. Leave empty to show the newest four.",
+      // Existing articles only: nothing new can be written from here.
+      of: [
+        {
+          type: "reference",
+          to: [{ type: "article" }],
+          options: { disableNew: true },
+        },
+      ],
+      validation: (rule: { max: (n: number) => { unique: () => unknown } }) =>
+        rule.max(4).unique(),
+    };
   }
   if (Array.isArray(value)) {
     const objects = value.filter(isObj);

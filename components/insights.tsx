@@ -1,37 +1,26 @@
 import { homeDefaults, type HomeContent } from "@/content/home";
+import { articleDefaults, type ArticleContent } from "@/content/insights";
 import Link from "next/link";
-import { Flower, Photo } from "@/components/brand";
+import { Flower, Mark } from "@/components/brand";
+import { ArticleImage, formatOf } from "@/components/insight-card";
 import { Glyph } from "@/components/icons";
 
-type InsightTopic = {
-  topic: string;
-  blurb: string;
-  href: string;
-  /** Panel colour behind the image (bg-* and text-* classes). */
-  tone: string;
-  /** A file under /public. */
-  imageSrc?: string;
-};
+const TONES = [
+  "bg-navy-700 text-white",
+  "bg-tan-200 text-blue-900",
+  "bg-lilac-200 text-blue-900",
+  "bg-blue-100 text-blue-900",
+];
 
-/** "Thoughts oasis": four ways into the articles. */
+/** "Thoughts oasis": a few pieces from the insights pages. */
 export function Insights({
   content: c = homeDefaults.insights,
+  articles = articleDefaults.slice(0, 4),
 }: {
   content?: HomeContent["insights"];
+  /** The pieces to show: those picked in the Studio, or the newest. */
+  articles?: ArticleContent[];
 }) {
-  const tones = [
-    "bg-navy-700 text-white",
-    "bg-tan-200",
-    "bg-lilac-200",
-    "bg-blue-100",
-  ];
-  const topics: InsightTopic[] = c.topics.map((t, i) => ({
-    topic: t.topic,
-    blurb: t.blurb,
-    href: t.href || "#",
-    imageSrc: t.image ?? undefined,
-    tone: tones[i % tones.length],
-  }));
   return (
     <section className="relative overflow-hidden bg-white text-blue-900">
       <div className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-72 [mask-image:linear-gradient(black,transparent)]" />
@@ -65,30 +54,35 @@ export function Insights({
           className="-mx-6 mt-16 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-4 sm:gap-y-12 sm:overflow-visible sm:px-0 lg:mt-20 lg:grid-cols-4 [&::-webkit-scrollbar]:hidden"
           data-reveal="group"
         >
-          {topics.map((item) => (
+          {articles.map((article, i) => (
             <li
-              key={item.topic}
+              key={article.slug}
               className="w-[78vw] shrink-0 snap-start sm:w-auto"
             >
-              <Link href={item.href} className="group flex h-full flex-col">
+              <Link
+                href={`/insights/${article.slug}`}
+                className="group flex h-full flex-col"
+              >
                 <span
-                  className={`relative block aspect-[4/3] overflow-hidden ${item.tone}`}
+                  className={`relative block aspect-[4/3] overflow-hidden ${TONES[i % TONES.length]}`}
                 >
                   <span className="absolute inset-0 transition-transform duration-200 ease-out group-hover:scale-[1.04]">
-                    <Photo
-                      src={item.imageSrc}
-                      alt=""
-                      slot={item.topic}
+                    <ArticleImage
+                      article={article}
                       sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     />
                   </span>
                 </span>
-                <span className="mt-7 block min-h-12 max-w-[20rem] text-[15px] leading-snug text-blue-900/80">
-                  {item.blurb}
+                <span className="mt-6 block text-xs text-blue-900/60">
+                  {article.topic} · {article.date}
+                </span>
+                <span className="mt-2 block max-w-[20rem] font-serif text-[1.3125rem] leading-[1.15] tracking-[-0.01em] text-navy-900">
+                  {article.title}
                 </span>
                 <span className="mt-auto flex gap-[3px] pt-5 text-sm">
-                  <span className="flex h-10 flex-1 items-center bg-paper-200 px-3.5 transition-colors group-hover:bg-blue-900 group-hover:text-white">
-                    {item.topic}
+                  <span className="flex h-10 flex-1 items-center gap-2.5 bg-paper-200 px-3.5 transition-colors group-hover:bg-blue-900 group-hover:text-white">
+                    <Mark name={formatOf(article).icon} size={14} />
+                    {formatOf(article).verb}
                   </span>
                   <span className="flex size-10 items-center justify-center bg-paper-200 transition-[translate,background-color,color] duration-200 ease-out group-hover:translate-x-1 group-hover:bg-blue-900 group-hover:text-white">
                     <Glyph name="arrow-right" size={15} />

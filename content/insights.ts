@@ -54,7 +54,15 @@ export const insightsDefaults = {
 
 export type InsightsContent = typeof insightsDefaults;
 
-/** A titled part of an article. Paragraphs in `text` are split by a blank line. */
+/**
+ * A titled part of an article. Paragraphs in `text` are split by a blank
+ * line. Within a paragraph a little markup is understood:
+ *
+ *   **bold**   *italic*   [link text](https://address)
+ *   > at the start of a paragraph: a quotation
+ *   • or 1. at the start of each line: a list
+ *   a paragraph that is only a link to an .mp3: an audio player
+ */
 export type ArticleSection = { heading: string; text: string };
 
 /** One piece of writing. `format` is article, audio or video. */
@@ -68,6 +76,12 @@ export type ArticleContent = {
   author: string;
   href: string;
   format: string;
+  /**
+   * For audio and video: the address of the recording. A YouTube link plays
+   * on the page, an audio file (.mp3) gets a player, and anything else
+   * (a podcast page, SoundCloud) becomes a "Listen" or "Watch" button.
+   */
+  mediaUrl: string;
   image: string | null;
   body: ArticleSection[];
   /** One line lifted out of the piece. Leave empty for none. */
@@ -83,6 +97,12 @@ export const slugify = (text: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+/** The YouTube video a link points to, if it is one. */
+export const youtubeId = (url: string) =>
+  url.match(
+    /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/,
+  )?.[1] ?? "";
+
 /** Minutes to read, at about 220 words a minute. */
 export function readTime(article: ArticleContent) {
   const words = [article.summary, ...article.body.map((s) => s.text)]
@@ -93,7 +113,7 @@ export function readTime(article: ArticleContent) {
 }
 
 const sample = (
-  a: Omit<ArticleContent, "href" | "image" | "author" | "slug">,
+  a: Omit<ArticleContent, "href" | "image" | "author" | "slug" | "mediaUrl">,
 ): ArticleContent => {
   const slug = slugify(a.title);
   return {
@@ -101,6 +121,7 @@ const sample = (
     slug,
     author: "Jernigan & Associates",
     href: `/insights/${slug}`,
+    mediaUrl: "",
     image: IMAGE,
   };
 };

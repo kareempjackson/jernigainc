@@ -8,7 +8,6 @@
  * made in the Studio are never overwritten.
  */
 import { getCliClient } from "sanity/cli";
-import { articleDefaults } from "../content/insights";
 import { serviceDefaults } from "../content/services";
 import { apiVersion } from "./env";
 import { singletons } from "./schemaTypes";
@@ -45,11 +44,6 @@ const docs = [
     _id: `servicePage-${service.slug}`,
     _type: "servicePage",
     ...(prepare(service) as Obj),
-  })),
-  ...articleDefaults.map((article, i) => ({
-    _id: `article-placeholder-${i + 1}`,
-    _type: "article",
-    ...(prepare(article) as Obj),
   })),
 ];
 

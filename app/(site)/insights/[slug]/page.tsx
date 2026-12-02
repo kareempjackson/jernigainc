@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ArticleText } from "@/components/article-text";
 import { BlockButton, Flower, Mark, Photo } from "@/components/brand";
 import { CtaBand } from "@/components/cta-band";
 import { Glyph } from "@/components/icons";
-import { formatOf, InsightCard } from "@/components/insight-card";
-import { readTime, slugify } from "@/content/insights";
+import { formatOf, InsightCard, lengthOf } from "@/components/insight-card";
+import { VideoEmbed } from "@/components/video-embed";
+import { slugify, youtubeId } from "@/content/insights";
 import { getArticles } from "@/sanity/lib/content";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) return {};
   return {
     title: `${article.title} · Jernigan & Associates`,
-    description: article.summary,
+    description: article.summary || undefined,
   };
 }
 
@@ -43,11 +45,18 @@ export default function ArticlePage({ params }: Props) {
   );
 }
 
-const paragraphs = (text: string) =>
-  text
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
+/** "on Apple Podcasts", from where a recording is hosted. */
+function sourceOf(url: string) {
+  const known: [RegExp, string][] = [
+    [/podcasts\.apple\.com/, "Apple Podcasts"],
+    [/soundcloud\.com/, "SoundCloud"],
+    [/spotify\.com/, "Spotify"],
+    [/vimeo\.com/, "Vimeo"],
+    [/youtube\.com|youtu\.be/, "YouTube"],
+  ];
+  const name = known.find(([pattern]) => pattern.test(url))?.[1];
+  return name ? `on ${name}` : "the recording";
+}
 
 async function ArticleContent({ params }: Props) {
   const { slug } = await params;
@@ -62,6 +71,12 @@ async function ArticleContent({ params }: Props) {
   }
 
   const format = formatOf(article);
+  // The recording, for audio and video: a YouTube video plays where the
+  // photograph would be; audio sits at the top of the text.
+  const media = article.format === "article" ? "" : article.mediaUrl;
+  const video = article.format === "video" ? youtubeId(media) : "";
+  const audioFile = /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(media);
+  const hasFrame = Boolean(video || article.image);
   const sections = article.body.filter((s) => s.heading || s.text);
   // The pull quote sits after the first section, or the second of three-plus.
   const quoteAfter = sections.length > 2 ? 1 : 0;
@@ -79,7 +94,11 @@ async function ArticleContent({ params }: Props) {
           size={420}
           className="pointer-events-none absolute -right-32 -top-20 hidden rotate-12 text-white/25 lg:block"
         />
-        <div className="relative mx-auto max-w-[1440px] px-6 pb-28 pt-6 md:px-16 lg:pb-40 lg:pt-5">
+        <div
+          className={`relative mx-auto max-w-[1440px] px-6 pt-6 md:px-16 lg:pt-5 ${
+            hasFrame ? "pb-28 lg:pb-40" : "pb-14 lg:pb-20"
+          }`}
+        >
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-3 text-[13px] text-white/60">
               <li>
@@ -117,32 +136,53 @@ async function ArticleContent({ params }: Props) {
               </span>
               <span className="flex items-center gap-2 text-white/75">
                 <Mark name={format.icon} size={13} />
-                {readTime(article)} {format.unit}
+                {lengthOf(article)}
               </span>
             </p>
             <h1 className="mt-6 font-serif text-[clamp(2.25rem,5.2vw,4.5rem)] leading-[0.98] tracking-[-0.02em]">
               {article.title}
             </h1>
-            <p className="mt-7 max-w-[40rem] font-serif text-[clamp(1.125rem,1.7vw,1.5rem)] leading-[1.3] text-white/85">
-              {article.summary}
-            </p>
+            {article.summary && (
+              <p className="mt-7 max-w-[40rem] font-serif text-[clamp(1.125rem,1.7vw,1.5rem)] leading-[1.3] text-white/85">
+                {article.summary}
+              </p>
+            )}
           </div>
         </div>
       </header>
 
-      {/* Image, pulled up over the header */}
-      <div className="bg-white">
-        <div className="mx-auto max-w-[1440px] px-6 md:px-16">
-          <div className="relative -mt-20 aspect-[16/9] bg-blue-200 text-blue-900 lg:-mt-28 lg:aspect-[21/9]">
-            <Photo
-              src={article.image ?? undefined}
-              alt=""
-              slot={article.topic}
-              sizes="(min-width: 1440px) 1312px, 100vw"
-            />
+      {/* The video or photograph, pulled up over the header */}
+      {hasFrame && (
+        <div className="bg-white">
+          <div className="mx-auto max-w-[1440px] px-6 md:px-16">
+            <div
+              className={`relative -mt-20 aspect-[16/9] overflow-hidden bg-navy-900 text-blue-900 lg:-mt-28 ${
+                video ? "" : "lg:aspect-[21/9]"
+              }`}
+            >
+              {video ? (
+                <VideoEmbed id={video} title={article.title}>
+                  {article.image && (
+                    <Photo
+                      src={article.image}
+                      alt=""
+                      slot={article.topic}
+                      sizes="(min-width: 1440px) 1312px, 100vw"
+                    />
+                  )}
+                </VideoEmbed>
+              ) : (
+                <Photo
+                  src={article.image ?? undefined}
+                  alt=""
+                  slot={article.topic}
+                  sizes="(min-width: 1440px) 1312px, 100vw"
+                />
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Body */}
       <div className="bg-white text-blue-900">
@@ -197,7 +237,29 @@ async function ArticleContent({ params }: Props) {
 
           {/* Text */}
           <div>
-            {sections.length === 0 && (
+            {media && audioFile && (
+              <figure className="mb-10 bg-lilac-200 p-6 sm:p-8">
+                <figcaption className="flex items-center gap-2.5 text-[13px] font-medium">
+                  <Mark name={format.icon} size={15} />
+                  Listen to the recording
+                </figcaption>
+                <audio
+                  controls
+                  preload="none"
+                  src={media}
+                  className="mt-4 w-full"
+                />
+              </figure>
+            )}
+            {media && !audioFile && !video && (
+              <div className="mb-10">
+                <BlockButton href={media} icon="arrow-up-right">
+                  {format.verb} {sourceOf(media)}
+                </BlockButton>
+              </div>
+            )}
+
+            {sections.length === 0 && article.summary && !media && (
               <p className="text-[1.0625rem] leading-[1.7] text-blue-900/85">
                 {article.summary}
               </p>
@@ -215,18 +277,7 @@ async function ArticleContent({ params }: Props) {
                     {section.heading}
                   </h2>
                 )}
-                {paragraphs(section.text).map((text, p) => (
-                  <p
-                    key={p}
-                    className={
-                      i === 0 && p === 0
-                        ? "mt-5 text-[1.1875rem] leading-[1.6] text-blue-900"
-                        : "mt-5 text-[1.0625rem] leading-[1.7] text-blue-900/85"
-                    }
-                  >
-                    {text}
-                  </p>
-                ))}
+                <ArticleText text={section.text} lead={i === 0} />
 
                 {article.pullQuote && i === quoteAfter && (
                   <figure className="my-14 bg-lilac-200 p-8 sm:p-10 lg:-mr-16">

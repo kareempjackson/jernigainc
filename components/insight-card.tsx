@@ -3,14 +3,43 @@ import { Mark, Photo } from "@/components/brand";
 import { readTime, type ArticleContent } from "@/content/insights";
 
 /** Marker and verb, by format. */
-const FORMAT: Record<string, { icon: string; verb: string; unit: string }> = {
-  article: { icon: "blocks", verb: "Read", unit: "min read" },
-  audio: { icon: "mic", verb: "Listen", unit: "min" },
-  video: { icon: "play", verb: "Watch", unit: "min" },
+const FORMAT: Record<
+  string,
+  { icon: string; verb: string; unit: string; label: string }
+> = {
+  article: { icon: "blocks", verb: "Read", unit: "min read", label: "Article" },
+  audio: { icon: "mic", verb: "Listen", unit: "min", label: "Audio" },
+  video: { icon: "play", verb: "Watch", unit: "min", label: "Video" },
 };
 
 export const formatOf = (article: ArticleContent) =>
   FORMAT[article.format] ?? FORMAT.article;
+
+/**
+ * "4 min read" for writing. A recording's length is not known from its text,
+ * so audio and video are simply named.
+ */
+export const lengthOf = (article: ArticleContent) =>
+  article.format === "audio" || article.format === "video"
+    ? formatOf(article).label
+    : `${readTime(article)} ${formatOf(article).unit}`;
+
+/** An article's photograph, or its format's mark where it has none. */
+export function ArticleImage({
+  article,
+  sizes,
+}: {
+  article: ArticleContent;
+  sizes: string;
+}) {
+  return article.image ? (
+    <Photo src={article.image} alt="" slot={article.topic} sizes={sizes} />
+  ) : (
+    <span className="absolute inset-0 flex items-center justify-center text-blue-900/35">
+      <Mark name={formatOf(article).icon} size={56} />
+    </span>
+  );
+}
 
 /** Panel colours for pieces without a photograph, by position. */
 const TONES = ["bg-lilac-200", "bg-tan-200", "bg-blue-200", "bg-mist-200"];
@@ -33,9 +62,7 @@ export function ArticleMeta({
       <span aria-hidden="true" className="opacity-40">
         ·
       </span>
-      <span className="opacity-60">
-        {readTime(article)} {formatOf(article).unit}
-      </span>
+      <span className="opacity-60">{lengthOf(article)}</span>
     </span>
   );
 }
@@ -66,10 +93,8 @@ export function InsightCard({
           TONES[index % TONES.length]
         } ${wide ? "lg:aspect-auto lg:w-[52%]" : ""}`}
       >
-        <Photo
-          src={article.image ?? undefined}
-          alt=""
-          slot={article.topic}
+        <ArticleImage
+          article={article}
           sizes={
             wide
               ? "(min-width: 1024px) 35vw, 100vw"

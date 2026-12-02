@@ -11,14 +11,19 @@ import { SciencePractice } from "@/components/science-practice";
 import { Team } from "@/components/team";
 import { Testimonials } from "@/components/testimonials";
 import { WhoWeAre } from "@/components/who-we-are";
-import { getHome } from "@/sanity/lib/content";
+import { getArticles, getHome } from "@/sanity/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
   return (await getHome()).seo;
 }
 
 export default async function Home() {
-  const c = await getHome();
+  const [c, articles] = await Promise.all([getHome(), getArticles()]);
+  // The pieces picked in the Studio, or the newest when none are picked.
+  const picked = c.insights.articles.flatMap(
+    (slug) => articles.find((a) => a.slug === slug) ?? [],
+  );
+  const featured = (picked.length ? picked : articles).slice(0, 4);
   return (
     <>
       {/*
@@ -37,7 +42,7 @@ export default async function Home() {
       <Partnership content={c.partnership} />
       <SciencePractice content={c.science} />
       <Team content={c.team} />
-      <Insights content={c.insights} />
+      <Insights content={c.insights} articles={featured} />
       <Testimonials content={c.testimonials} />
     </>
   );

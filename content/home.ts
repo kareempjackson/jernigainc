@@ -300,32 +300,11 @@ export const homeDefaults = {
     eyebrow: "Thoughts oasis",
     title: ["Your first step", "toward belonging"],
     body: "Research-backed articles, practical tools and real stories, written to help your teams grow and lead.",
-    topics: [
-      {
-        topic: "Leadership",
-        blurb: "Expert insights on equity, wellbeing and modern leadership.",
-        href: "/insights/leadership",
-        image: IMAGE,
-      },
-      {
-        topic: "Education",
-        blurb: "Professional development that changes classrooms.",
-        href: "/insights/education",
-        image: IMAGE,
-      },
-      {
-        topic: "Mental health",
-        blurb: "Culturally responsive care for clinicians.",
-        href: "/insights/mental-health",
-        image: IMAGE,
-      },
-      {
-        topic: "Belonging",
-        blurb: "Supporting students to feel seen and heard.",
-        href: "/insights/belonging",
-        image: IMAGE,
-      },
-    ],
+    /**
+     * The pieces shown here, chosen in the Studio from the published
+     * articles (their slugs, once read). Empty: the newest four are shown.
+     */
+    articles: [] as string[],
   },
   testimonials: {
     eyebrow: "Trusted by 100+ organizations since 2008",

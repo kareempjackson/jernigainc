@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { BlockButton, Flower, Photo } from "@/components/brand";
+import { BlockButton, Flower } from "@/components/brand";
 import { CtaBand } from "@/components/cta-band";
 import { Glyph } from "@/components/icons";
-import { ArticleMeta, formatOf } from "@/components/insight-card";
+import { ArticleImage, ArticleMeta, formatOf } from "@/components/insight-card";
 import { InsightsBrowser } from "@/components/insights-browser";
 import { slugify } from "@/content/insights";
 import { getArticles, getInsights } from "@/sanity/lib/content";
@@ -78,10 +78,8 @@ export default async function InsightsPage() {
               className="group mt-12 grid bg-paper-100 text-blue-900 lg:mt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
             >
               <span className="relative block aspect-[3/2] bg-blue-200 lg:aspect-auto lg:min-h-[400px]">
-                <Photo
-                  src={lead.image ?? undefined}
-                  alt=""
-                  slot={`Lead story · ${lead.topic}`}
+                <ArticleImage
+                  article={lead}
                   sizes="(min-width: 1024px) 50vw, 100vw"
                 />
                 <span className="absolute bottom-0 left-0 bg-lilac-200 px-4 py-2.5 text-xs font-medium">
@@ -98,7 +96,9 @@ export default async function InsightsPage() {
                 </span>
                 <span className="mt-auto flex gap-[3px] pt-9 text-[13px] font-medium">
                   <span className="flex h-11 items-center bg-blue-900 px-5 text-white">
-                    {formatOf(lead).verb} the piece
+                    {lead.format === "audio"
+                      ? "Listen to the piece"
+                      : `${formatOf(lead).verb} the piece`}
                   </span>
                   <span className="flex size-11 items-center justify-center bg-blue-900 text-white transition-transform group-hover:translate-x-0.5">
                     <Glyph name="arrow-right" size={16} />

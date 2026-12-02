@@ -41,7 +41,15 @@ const single = <T>(id: string, defaults: T) =>
   };
 
 export const getSite = single("siteSettings", siteDefaults);
-export const getHome = single("homePage", homeDefaults);
+/** The home page; the articles chosen for it are read as their slugs. */
+export async function getHome() {
+  return resolve(
+    homeDefaults,
+    await query(
+      `*[_id == "homePage"][0]{..., insights{..., "articles": articles[]->slug}}`,
+    ),
+  );
+}
 export const getAbout = single("aboutPage", aboutDefaults);
 export const getPsychologist = single("psychologistPage", psychologistDefaults);
 export const getTeam = single("teamPage", teamDefaults);

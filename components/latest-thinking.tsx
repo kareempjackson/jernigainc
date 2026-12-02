@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Mark, Photo } from "@/components/brand";
+import { Mark } from "@/components/brand";
+import { ArticleImage } from "@/components/insight-card";
 import {
   articleDefaults,
   insightsDefaults,
@@ -69,10 +70,8 @@ export function LatestThinking({
                 className="group flex h-full flex-col bg-white"
               >
                 <span className="relative block aspect-[3/2] bg-paper-300">
-                  <Photo
-                    src={article.image ?? undefined}
-                    alt=""
-                    slot={article.topic}
+                  <ArticleImage
+                    article={article}
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   />
                 </span>
