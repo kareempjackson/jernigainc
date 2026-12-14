@@ -26,11 +26,11 @@ export function ServiceAreas({
       <div className="mx-auto max-w-[1440px] px-6 md:px-16 py-14 lg:py-20">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <h2 className="font-serif text-[clamp(1.875rem,3.1vw,2.5rem)] leading-[1.05] tracking-[-0.015em]">
-            <span className="block">Explore other</span>
-            <span className="block">practice areas</span>
+            <span className="block">Explore Other</span>
+            <span className="block">Practice Areas</span>
           </h2>
           <BlockButton href="/services" variant="light">
-            All services
+            All Services
           </BlockButton>
         </div>
 

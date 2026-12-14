@@ -14,7 +14,7 @@ export default async function WhoWeServePage() {
   const c = await getWhoWeServe();
   return (
     <>
-      <PageHero crumb="Who we serve" {...heroProps(c.hero)} />
+      <PageHero crumb="Who We Serve" {...heroProps(c.hero)} />
       <WhoWeServeSectors content={c.sectors} />
       <WhoWeServeStart content={c.start} />
       <QuoteBand

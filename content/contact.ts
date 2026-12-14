@@ -4,13 +4,14 @@ export const contactDefaults = {
     description:
       "Book a consultation. Tell us what your organization is working toward.",
   },
-  eyebrow: "Book a consultation",
-  title: "Let’s talk about what your organization is working toward.",
+  eyebrow: "Book a Consultation",
+  title: "Let’s Talk About What Your Organization Is Working Toward.",
   details: [
     {
       icon: "pin",
       label: "Location",
-      value: "Atlanta, GA. Virtual-first, serving clients nationally.",
+      value:
+        "Headquartered in metro Atlanta. On-site and virtual delivery nationwide.",
       href: "",
     },
     {
@@ -36,29 +37,43 @@ export const contactDefaults = {
     /** Where inquiries are addressed. */
     inbox: "admin@mmjerniganassociates.com",
     sectors: [
-      "Education",
-      "Behavioral health",
+      "K–12 Education",
+      "Higher Education",
       "Healthcare",
-      "Legal & criminal justice",
-      "Entertainment",
+      "Behavioral Health",
+      "Justice and Public Safety",
+      "Government Agency (Federal, State or Local)",
+      "Nonprofit or Association",
+      "Corporate",
       "Other",
     ],
+    /** Offered as service interests after the six practice areas. */
+    otherInterests: [
+      "Clinical Practice (Individual Therapy)",
+      "Speaking or Keynote",
+      "Federal Teaming or Sources Sought",
+    ],
+  },
+  /** A note for government buyers, shown under the contact details. */
+  agencies: {
+    label: "Federal and state buyers",
+    body: "We accept government purchase cards and respond to Sources Sought and RFIs. UEI RJV7R1V5MP14 · CAGE 8T0G5 · Primary NAICS 541611.",
   },
   next: {
-    eyebrow: "What happens next",
-    title: ["From first call", "to a plan that fits"],
+    eyebrow: "What Happens Next",
+    title: ["From First Call", "to a Plan That Fits"],
     steps: [
       {
-        title: "We listen",
-        body: "A conversation about your context, your people and what you are working toward.",
+        title: "We Assess",
+        body: "A conversation about your goals, your people and the data you already have.",
       },
       {
-        title: "We co-design",
-        body: "A proposal shaped with you, grounded in evidence and scoped to your goals.",
+        title: "We Design",
+        body: "A proposal shaped with you, grounded in evidence and scoped to your goals and budget.",
       },
       {
-        title: "We measure",
-        body: "Clear reporting that shows what changed, for whom, and what to do next.",
+        title: "We Measure",
+        body: "Clear reporting that shows what changed, for whom and what to do next.",
       },
     ],
   },

@@ -15,7 +15,7 @@ export default async function OurTeamPage() {
   const c = await getTeam();
   return (
     <>
-      <PageHero crumb="Our team" {...heroProps(c.hero)} />
+      <PageHero crumb="Our Team" {...heroProps(c.hero)} />
       <TeamFounder content={c.founder} />
       <TeamConsultants content={c.consultants} />
       <TeamSupport content={c.support} />

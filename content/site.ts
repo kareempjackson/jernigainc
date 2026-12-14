@@ -4,7 +4,7 @@ import { IMAGE } from "./shared";
 export const siteDefaults = {
   announcement: {
     show: true,
-    text: "The Jernigan Digest, Issue 14: psychological & educational research, in your inbox.",
+    text: "The Mindfield Digest. Psychological and educational research, translated for leaders. Delivered monthly.",
     cta: "Subscribe",
     href: "/digest",
   },
@@ -14,36 +14,36 @@ export const siteDefaults = {
    * automatically, so its own sub-links are ignored.
    */
   nav: [
-    { label: "Who we serve", href: "/who-we-serve", eyebrow: "", children: [] },
+    { label: "Who We Serve", href: "/who-we-serve", eyebrow: "", children: [] },
     {
       label: "Services",
       href: "/services",
-      eyebrow: "Six practice areas",
+      eyebrow: "Six Practice Areas",
       children: [],
     },
     {
       label: "About",
       href: "/about",
-      eyebrow: "About the firm",
+      eyebrow: "About the Firm",
       children: [
         {
-          label: "About us",
-          description: "Our story, approach and values",
+          label: "About Us",
+          description: "Our story since 2008",
           href: "/about",
         },
         {
-          label: "Licensed psychologist",
-          description: "Clinical practice with Dr. Jernigan-Noesi",
+          label: "Clinical Practice",
+          description: "Psychological care with Dr. Jernigan-Noesi",
           href: "/about/licensed-psychologist",
         },
         {
-          label: "Our team",
-          description: "The practice pioneers",
+          label: "Our Team",
+          description: "Subject Matter Experts and Senior Associates",
           href: "/our-team",
         },
         {
           label: "Capabilities",
-          description: "Statement and certifications",
+          description: "Federal capability statement and certifications",
           href: "/capabilities",
         },
       ],
@@ -53,10 +53,11 @@ export const siteDefaults = {
   ],
   /** The card on the right of the open menu. */
   menu: {
-    ctaLabel: "Book a consultation",
+    ctaLabel: "Book a Consultation",
     ctaHref: "/contact",
-    promoTag: "The Jernigan Digest · Issue 14",
-    promoTitle: "Psychological and educational research, in your inbox.",
+    promoTag: "The Mindfield Digest · Delivered monthly",
+    promoTitle:
+      "Psychological and educational research, translated for leaders.",
     promoCta: "Subscribe",
     promoHref: "/digest",
     promoImage: IMAGE,
@@ -64,59 +65,62 @@ export const siteDefaults = {
   /** The three large dropdowns on the navigation bar. */
   megaMenus: {
     who: {
-      eyebrow: "Who we serve",
-      title: "Partners in belonging, across six sectors.",
-      body: "Different systems, one shared goal: places where every person can thrive.",
-      linkLabel: "See all sectors",
-      caseTag: "Case scenario",
-      caseTitle: "How a public school district rebuilt trust with families",
-      caseCta: "Read the story",
+      eyebrow: "Who We Serve",
+      title: "One Science Partner Across Six Sectors.",
+      body: "Schools, health systems, courts and agencies run on people. We help those people perform at their best and help the system support them.",
+      linkLabel: "See All Sectors",
+      caseTag: "Representative Engagement",
+      caseTitle:
+        "How a Public School District Strengthened Family Partnerships and Staff Capacity",
+      caseCta: "Read the Case",
       caseHref: "/services/education#case",
       caseImage: IMAGE,
     },
     services: {
-      eyebrow: "Services · six practice areas",
+      eyebrow: "Services · Six Practice Areas",
       previewLabel: "Preview",
     },
     about: {
       links: [
         {
           icon: "award",
-          label: "About us",
-          description: "Our story, since 2008",
+          label: "About Us",
+          description: "Our story since 2008",
           href: "/about",
         },
         {
           icon: "flower",
-          label: "Licensed psychologist",
-          description: "Clinical practice with Dr. Jernigan-Noesi",
+          label: "Clinical Practice",
+          description: "Psychological care with Dr. Jernigan-Noesi",
           href: "/about/licensed-psychologist",
         },
         {
           icon: "bars",
-          label: "Our team",
-          description: "The practice pioneers",
+          label: "Our Team",
+          description: "Subject Matter Experts and Senior Associates",
           href: "/our-team",
         },
         {
           icon: "blocks",
           label: "Capabilities",
-          description: "Statement and certifications",
+          description: "Federal capability statement and certifications",
           href: "/capabilities",
         },
       ],
       cardTitle:
         "Licensed psychologist, researcher and founder of Jernigan & Associates.",
-      cardCta: "Meet Dr. Maryam",
+      cardCta: "Meet Dr. Jernigan-Noesi",
       cardHref: "/our-team#founder",
       cardImage: IMAGE,
     },
   },
   footer: {
+    /** One line under the wordmark. */
+    tagline: "Science, translated into systems.",
     explore: [
       { label: "About", href: "/about" },
-      { label: "What we do", href: "/services" },
-      { label: "Our team", href: "/our-team" },
+      { label: "What We Do", href: "/services" },
+      { label: "Our Team", href: "/our-team" },
       { label: "Insights", href: "/insights" },
     ],
     contact: [
@@ -126,7 +130,11 @@ export const siteDefaults = {
         label: "admin@mmjerniganassociates.com",
         href: "mailto:admin@mmjerniganassociates.com",
       },
-      { icon: "pin", label: "Atlanta, GA · Virtual-first", href: "" },
+      {
+        icon: "pin",
+        label: "Atlanta, GA · On-site and virtual, nationwide",
+        href: "",
+      },
     ],
     social: [
       { label: "LinkedIn", href: "#" },
@@ -141,12 +149,14 @@ export const siteDefaults = {
     ],
     copyright:
       "© 2026 Jernigan & Associates Psychological and Educational Consulting, Inc.",
+    /** Federal registration line, shown beside the copyright. */
+    credentials: "SBA-Certified WOSB · UEI RJV7R1V5MP14 · CAGE 8T0G5",
   },
   /** The tan band that closes most pages. */
   cta: {
-    title: "Ready to build something that lasts?",
-    body: "Tell us what your organization is working toward, and we will help you get there.",
-    cta: "Book a consultation",
+    title: "Ready to Put the Science to Work?",
+    body: "Tell us what your organization is working toward. We will show you what the evidence says and help you get there.",
+    cta: "Book a Consultation",
     href: "/contact",
   },
 };

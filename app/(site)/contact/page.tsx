@@ -78,13 +78,25 @@ export default async function ContactPage() {
                 </div>
               ))}
             </dl>
+
+            {c.agencies.body && (
+              <p className="mt-6 max-w-[30rem] text-[13px] leading-relaxed text-white/75">
+                <span className="font-medium text-white">
+                  {c.agencies.label}.
+                </span>{" "}
+                {c.agencies.body}
+              </p>
+            )}
           </div>
 
           <div className="lg:pt-0">
             <InquiryForm
               inbox={c.form.inbox}
               sectors={c.form.sectors}
-              services={services.map((s) => s.name)}
+              services={[
+                ...services.map((s) => s.name),
+                ...c.form.otherInterests,
+              ]}
             />
           </div>
         </div>

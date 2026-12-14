@@ -25,7 +25,7 @@ export function ServiceCase({
       <div className="mx-auto max-w-[1440px] px-6 md:px-16 py-14 lg:py-20">
         <p className="flex items-center gap-2.5 text-[13px] text-white/85">
           <Glyph name="focus" size={15} />
-          Representative case scenario
+          Representative Engagement
         </p>
         <h2 className="font-serif text-[clamp(1.875rem,3.1vw,2.5rem)] leading-[1.05] tracking-[-0.015em] mt-4">
           {title}

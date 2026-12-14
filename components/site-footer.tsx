@@ -164,10 +164,18 @@ export function SiteFooter({
               <Letters text="Associates" from={11} />
             </span>
           </Link>
+          {c.tagline && (
+            <p className="mt-8 font-serif text-xl tracking-[-0.01em] text-white/85">
+              {c.tagline}
+            </p>
+          )}
         </div>
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-x-10 gap-y-4 text-sm text-white/70">
-          <p>{c.copyright}</p>
+          <div className="space-y-1.5">
+            <p>{c.copyright}</p>
+            {c.credentials && <p>{c.credentials}</p>}
+          </div>
           <ul className="flex items-center gap-4">
             {legal.map((link, i) => (
               <li key={link.label} className="flex items-center gap-4">
