@@ -92,7 +92,7 @@ export function InquiryForm({
       className="bg-paper-100 p-6 text-blue-900 sm:p-7"
     >
       <h2 className="font-serif text-[1.625rem] leading-tight tracking-[-0.015em]">
-        Send an inquiry
+        Send an Inquiry
       </h2>
 
       <div className="mt-3.5 grid gap-x-3 gap-y-3 sm:grid-cols-6">
@@ -222,7 +222,7 @@ export function InquiryForm({
           className="inline-flex gap-[3px] text-[13px] font-medium"
         >
           <span className="flex h-10 items-center bg-blue-900 px-4 text-white">
-            Send inquiry
+            Send Inquiry
           </span>
           <span className="flex size-10 items-center justify-center bg-blue-900 text-white">
             <Glyph name="arrow-right" size={15} />

@@ -19,7 +19,7 @@ export function PageHero({
   eyebrow,
   title,
   body,
-  primary = { label: "Book a consultation", href: "/contact" },
+  primary = { label: "Book a Consultation", href: "/contact" },
   secondary,
   topChip,
   bottomChip,

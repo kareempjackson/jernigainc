@@ -2,18 +2,18 @@ import { hero, IMAGE } from "./shared";
 
 export const teamDefaults = {
   seo: {
-    title: "Our team · Jernigan & Associates",
+    title: "Our Team · Jernigan & Associates",
     description:
-      "Jernigan & Associates is led by Dr. Maryam M. Jernigan-Noesi and powered by a multidisciplinary team of senior consultants, consultants, junior associates, and strategic partners.",
+      "Jernigan & Associates is led by Dr. Maryam M. Jernigan-Noesi and a bench of doctoral-level associates: licensed psychologists and researchers trained in academic medicine.",
   },
   hero: hero({
     eyebrow: "Our Team",
-    title: ["The people behind", "the work."],
-    body: "Jernigan & Associates is led by Dr. Maryam M. Jernigan-Noesi and powered by a multidisciplinary team of senior consultants, consultants, junior associates, and strategic partners, matched by scope to each engagement.",
-    secondaryLabel: "Meet the founder",
+    title: ["The People Behind", "the Work"],
+    body: "Jernigan & Associates is led by Dr. Maryam M. Jernigan-Noesi and a bench of doctoral-level associates. Our licensed psychologists and researchers trained at Boston Medical Center, Harvard Medical School, Yale School of Medicine and the VA. We assemble each team to fit the engagement.",
+    secondaryLabel: "Meet the Founder",
     secondaryHref: "#founder",
-    chipFigure: "50+ years",
-    chipLabel: "Collective experience across our consultants",
+    chipFigure: "50+ Years",
+    chipLabel: "Collective doctoral-level experience",
   }),
   founder: {
     eyebrow: "Founder and CEO",
@@ -22,11 +22,11 @@ export const teamDefaults = {
     tags: ["PhD", "Licensed Psychologist", "Founder and CEO"],
     awardFigure: "2024",
     awardLabel: "Dr. Janet E. Helms Racial Justice Award, APA Div. 17",
-    bio: "Dr. Maryam M. Jernigan-Noesi is the Founder and CEO of Jernigan & Associates. A licensed psychologist, clinician-scientist, and award-winning scholar with more than two decades of experience, she sets the firm’s strategic vision and provides content expertise across behavioral health, healthcare, education, legal and criminal justice, and entertainment.",
+    bio: "Dr. Maryam M. Jernigan-Noesi is the founder and CEO of Jernigan & Associates. She is a licensed psychologist, a clinical research scientist trained in academic medicine and a former professor. She trained at Boston Medical Center and Boston University School of Medicine, at Boston Children’s Hospital and Harvard Medical School, and as an NIH NRSA postdoctoral fellow at Yale School of Medicine.",
     bioSecondary:
-      "As Director of the Intersections Research Lab, she investigates racial health disparities, culturally responsive assessment and treatment, and racism-related stress and trauma across the lifespan, work recognized by the Ford and Mellon Foundations and the American Psychological Association. She advises Sesame Street’s racial justice initiative and co-founded the nonprofit Psychologists for Racial Justice.",
+      "She has authored more than 30 publications on stress, trauma, identity and human development. She is a Fellow of the American Psychological Association and received the 2024 Dr. Janet E. Helms Racial Justice Award from APA Division 17. She helped launch three master’s programs in Clinical Mental Health Counseling and has led federal training for the Bureau of Prisons.",
     stats: [
-      { figure: "22+", label: "Years of leadership" },
+      { figure: "20+", label: "Years of leadership" },
       { figure: "30+", label: "Peer-reviewed publications" },
       { figure: "100+", label: "National and international presentations" },
     ],
@@ -36,37 +36,37 @@ export const teamDefaults = {
       "Fellowships at Harvard Medical School and Yale University School of Medicine",
       "Honorary Doctorate of Humane Letters, Palo Alto University",
     ],
-    ctaLabel: "Book a consultation",
+    ctaLabel: "Book a Consultation",
     ctaHref: "/contact",
     image: IMAGE,
   },
   consultants: {
-    eyebrow: "Consulting team",
-    title: ["Senior consultants", "and consultants"],
-    body: "Multidisciplinary experts matched by scope to each engagement, across psychology, education and organizational development.",
+    eyebrow: "Consulting Team",
+    title: ["Senior Consultants", "and Consultants"],
+    body: "Doctoral-level associates assembled to fit each engagement, across psychology, education and organizational development.",
     people: [
       {
         name: "Dr. Carlton E. Green",
         role: "Senior Consultant",
-        bio: "Focuses on diversity, social justice, and psychological health, and consults on racial trauma and equity strategy for educational and corporate clients.",
+        bio: "A counseling psychologist who advises leaders on psychological health, stress and trauma, and organizational strategy.",
         image: IMAGE,
       },
       {
         name: "Dr. Shelby Ortega",
         role: "Senior Consultant",
-        bio: "Specializes in multicultural mental health, identity development, and emotional skillfulness, leading training and workshops across projects.",
+        bio: "A licensed clinical psychologist specializing in identity development, emotional skills and mental health. She leads trainings and workshops.",
         image: IMAGE,
       },
       {
         name: "Dr. Kevin Henze",
         role: "Consultant",
-        bio: "Specializes in psychiatric rehabilitation and culturally responsive clinical practice, supporting healthcare-system and clinical-intervention projects.",
+        bio: "A licensed psychologist with VA experience in psychiatric rehabilitation and evidence-based clinical practice.",
         image: IMAGE,
       },
       {
         name: "Dr. Leyla Perez-Gualdron",
         role: "Consultant",
-        bio: "Expertise in clinical psychology and research with a focus on community engagement and anti-racism, leading research consultation and program development.",
+        bio: "A counseling psychologist and former university faculty member who leads program development and community-engaged research.",
         image: IMAGE,
       },
     ],
@@ -74,8 +74,8 @@ export const teamDefaults = {
   support: {
     juniorTitle: "Junior Associates",
     juniorBody:
-      "Advanced graduate students in psychology, the social sciences, and organizational fields who support consulting engagements, research, and educational programs under the guidance of senior consultants, gaining applied experience across the sectors we serve.",
-    opsTitle: ["Operations and", "back office"],
+      "Doctoral and master’s trainees who support research, data collection and delivery under senior consultant supervision.",
+    opsTitle: ["Operations and", "Back Office"],
     backOffice: [
       { name: "DiaGurl", role: "Chief Operating Officer" },
       { name: "VaVa Virtual", role: "Executive assistance" },
@@ -87,13 +87,16 @@ export const teamDefaults = {
     ],
   },
   partners: {
-    eyebrow: "Strategic partnerships",
-    title: ["Partners who extend", "the work"],
+    eyebrow: "Strategic Partners",
+    title: [
+      "Firms and experts we bring in",
+      "when an engagement needs added capacity.",
+    ],
     items: [
       {
         icon: "flower",
         name: "The Healing Space at UC Santa Barbara",
-        body: "Culturally responsive training and program development that address racial trauma and support Black community mental health.",
+        body: "Training and program development that support community mental health.",
       },
       {
         icon: "sprout",
@@ -103,12 +106,12 @@ export const teamDefaults = {
       {
         icon: "focus",
         name: "IC-RACE Lab",
-        body: "With Drs. Hector Adames and Nayeli Chavez-Dueñas: joint scholarship and public toolkits on racial trauma and resilience.",
+        body: "With Drs. Hector Adames and Nayeli Chavez-Dueñas: joint scholarship and public toolkits on stress, trauma and resilience.",
       },
       {
         icon: "bars",
         name: "Steady Consulting LLC",
-        body: "Culturally responsive substance-use and mental-health program design, training, and evaluation.",
+        body: "Substance-use and mental-health program design, training, and evaluation.",
       },
     ],
   },

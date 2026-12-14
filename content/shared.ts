@@ -34,7 +34,7 @@ export function hero(
   return {
     eyebrow: "",
     body: "",
-    primaryLabel: "Book a consultation",
+    primaryLabel: "Book a Consultation",
     primaryHref: "/contact",
     secondaryLabel: "",
     secondaryHref: "",

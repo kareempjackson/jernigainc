@@ -4,27 +4,27 @@ export const capabilitiesDefaults = {
   seo: {
     title: "Capabilities · Jernigan & Associates",
     description:
-      "Corporate data, registrations and capabilities statement for Jernigan and Associates, an SBA-certified WOSB applying psychological and educational science to organizational practice.",
+      "Corporate data, registrations and capability statement for Jernigan & Associates, an SBA-certified women-owned small business applying psychological science to institutional missions.",
   },
   hero: {
     disciplines: ["Training", "Consultation", "Program evaluation"],
-    title: ["Psychological science,", "Applied to", "Organizational Practice"],
-    body: "Jernigan and Associates is a Georgia consultancy applying psychological and educational science to organizational practice for federal agencies, health care systems, educational institutions, and corporations.",
+    title: ["Psychological Science,", "Applied to", "Institutional Missions."],
+    body: "Jernigan & Associates is an SBA-certified women-owned small business headquartered in metro Atlanta, Georgia. We deliver doctoral-level psychological and educational consulting to federal agencies, health systems, educational institutions and corporations, on-site and virtually nationwide.",
     bodySecondary:
       "Services span consultation, assessment, program development and evaluation, strategic planning, professional development, curriculum design, applied research, and clinical consultation and supervision.",
-    downloadLabel: "Download capabilities statement",
+    downloadLabel: "Download Capability Statement",
     downloadHref: "/capabilities-statement.pdf",
-    contactLabel: "Contact our POC",
+    contactLabel: "Contact Our Point of Contact",
     contactHref: "#contact",
-    audiencesLabel: "Who we serve",
+    audiencesLabel: "Who We Serve",
     audiences: [
       "Federal agencies",
       "Health care systems",
       "Educational institutions",
       "Corporations",
     ],
-    dataTitle: "Corporate data",
-    dataSubtitle: "Registered and ready to contract",
+    dataTitle: "Corporate Data",
+    dataSubtitle: "Registered and Ready to Contract",
     corporateData: [
       { label: "UEI", value: "RJV7R1V5MP14" },
       { label: "CAGE", value: "8T0G5" },
@@ -35,9 +35,9 @@ export const capabilitiesDefaults = {
     ],
   },
   competencies: {
-    eyebrow: "Core competencies",
+    eyebrow: "Core Competencies",
     title: ["Nine Ways We Support", "Your Mission"],
-    body: "Evidence-based, person-centered work across health, educational, community and organizational settings.",
+    body: "Doctoral-level support across health, educational, community and organizational settings.",
     items: [
       { icon: "sprout", title: "Professional development training" },
       { icon: "blocks", title: "Curriculum development" },
@@ -52,38 +52,38 @@ export const capabilitiesDefaults = {
   },
   differentiators: {
     eyebrow: "Differentiators",
-    title: ["Why Agencies", "Choose Jernigan"],
+    title: ["Why Agencies Choose", "Jernigan & Associates"],
     name: "Dr. Maryam M. Jernigan-Noesi",
-    role: "Principal · Point of contact",
+    role: "Principal · Point of Contact",
     image: IMAGE,
     items: [
       {
-        title: "Federal past performance",
+        title: "Proven Federal Delivery",
         body: "Two Bureau of Prisons delivery orders totaling $616,000 under a competitively awarded small business set-aside.",
       },
       {
-        title: "Doctoral-level team",
+        title: "Doctoral-Level Bench",
         body: "Licensed psychologist and former tenure-track faculty member supported by doctoral-level associates and subject matter experts.",
       },
       {
-        title: "Research-based expertise",
+        title: "Science-to-Practice Model",
         body: "Peer-reviewed scholarship addressing trauma, identity development, population health, and organizational culture.",
       },
       {
-        title: "Integrated practice",
+        title: "Cross-Sector Fluency",
         body: "Health service provider and clinical research scientist combined with organizational consulting.",
       },
       {
-        title: "Graduate program development",
+        title: "Graduate Program Design",
         body: "Principal assisted in developing three inaugural Clinical Mental Health programs.",
       },
     ],
   },
   pastPerformance: {
-    eyebrow: "Past performance",
+    eyebrow: "Past Performance",
     total: "$616,000",
-    body: "in federal delivery orders from the Federal Bureau of Prisons, competitively awarded under a small business set-aside.",
-    ctaLabel: "Talk to us about your agency",
+    body: "in Federal Bureau of Prisons awards for psychology workforce training, under IDIQ 15BNAS21D00000377: two firm-fixed-price orders (2021–2022 and FY2023).",
+    ctaLabel: "Talk to Us About Your Agency",
     ctaHref: "/contact",
     orders: [
       {
@@ -91,7 +91,7 @@ export const capabilitiesDefaults = {
         period: "2021–2022",
         amount: "$308,000",
         summary:
-          "Cultural competence training and consulting for psychology services staff.",
+          "Workforce training and consulting for psychology services staff.",
         order: "15BNAS21FW4H10080",
       },
       {
@@ -99,14 +99,14 @@ export const capabilitiesDefaults = {
         period: "FY2023",
         amount: "$308,000",
         summary:
-          "Second delivery order for cultural competence training and consulting.",
+          "Second firm-fixed-price order for psychology workforce training and consulting.",
         order: "15BNAS22F00000468",
       },
     ],
   },
   contracting: {
-    eyebrow: "Contracting details",
-    title: ["Codes, Data", "And Contact"],
+    eyebrow: "Contracting Details",
+    title: ["Codes, Data", "and Contact"],
     codes: [
       {
         name: "NAICS",
@@ -126,7 +126,7 @@ export const capabilitiesDefaults = {
     email: "drmaryam@mmjerniganassociates.com",
     addressLines: ["1655 Mount McKinley Drive", "Grayson, GA 30017-2980"],
     website: "www.mmjerniganassociates.com",
-    ctaLabel: "Email the POC",
+    ctaLabel: "Email Our Point of Contact",
   },
 };
 

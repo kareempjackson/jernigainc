@@ -5,10 +5,10 @@ import { BlockButton } from "@/components/brand";
  * list of what the engagement can include on the right.
  */
 export function ServiceOfferings({
-  eyebrow = "How we partner",
-  cta = { label: "Book a consultation", href: "/contact" },
-  title = ["Built with the people", "closer to the work."],
-  body = "Every engagement is customized. We start by understanding your context, then co-design solutions grounded in evidence and tailored to your goals.",
+  eyebrow = "How We Partner",
+  cta = { label: "Book a Consultation", href: "/contact" },
+  title = ["Built on Evidence.", "Built for Your Mission."],
+  body = "Every engagement is scoped to your goals. We start with your data and context, then design evidence-based solutions with your team and measure what changes.",
   offerings,
 }: {
   eyebrow?: string;

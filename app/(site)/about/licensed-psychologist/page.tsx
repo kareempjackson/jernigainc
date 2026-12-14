@@ -14,7 +14,7 @@ export default async function LicensedPsychologistPage() {
   return (
     <>
       <PageHero
-        crumb="Licensed Psychologist"
+        crumb="Clinical Practice"
         parents={[{ label: "About", href: "/about" }]}
         {...heroProps(c.hero)}
       />

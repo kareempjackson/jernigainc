@@ -3,22 +3,22 @@ import { IMAGE } from "./shared";
 /** Research and thought-leadership sections (shown on the research page). */
 export const insightsDefaults = {
   frameworks: {
-    eyebrow: "Insights and thought leadership",
-    title: ["Frameworks, research", "and commentary"],
+    eyebrow: "Insights and Thought Leadership",
+    title: ["Frameworks, Research", "and Commentary"],
     body: "Our research, frameworks and commentary live here in one home, grounded in the Intersections Research Lab.",
   },
   featured: {
-    label: "Featured framework · The Counseling Psychologist",
+    label: "Featured Framework · The 4 R’s",
     title: ["Connecting to", "Ancestral Wisdom"],
-    body: "A four-part framework for transforming how psychology is taught, researched, and practiced, introduced in Dr. Jernigan-Noesi’s article in The Counseling Psychologist.",
-    ctaLabel: "Read the article",
+    body: "A published, evidence-based model for recovery after stress and trauma, developed by Dr. Jernigan-Noesi.",
+    ctaLabel: "Read the Article",
     ctaHref: "#",
     pillars: ["Recognition", "Restoration", "Relationships", "Renewal"],
   },
   lab: {
     eyebrow: "From the Intersections Research Lab",
-    title: ["Research that starts", "with lived experience."],
-    body: "Through the Intersections Research Lab, Dr. Jernigan-Noesi investigates the social determinants of racial health disparities, culturally responsive assessment and treatment models, social-emotional development, and racism-related stress and trauma across the lifespan.",
+    title: ["Research That Starts", "with Lived Experience."],
+    body: "Through the Intersections Research Lab, Dr. Jernigan-Noesi studies stress, trauma, identity and human development across the lifespan, and the assessment and treatment models that respond to them.",
     topics: [
       "Racial Trauma",
       "Child Development",
@@ -30,18 +30,18 @@ export const insightsDefaults = {
   /** The /insights page: masthead and search-engine text. */
   page: {
     eyebrow: "Insights",
-    title: ["Research, translated", "for the people", "doing the work."],
-    body: "Articles, conversations and practical tools from our consultants, written for the leaders, clinicians and educators who put them to use.",
-    browseTitle: "Latest thinking",
-    topicsEyebrow: "Browse by topic",
-    topicsTitle: ["Four ways in"],
+    title: ["Research, Translated", "for Leaders"],
+    body: "Articles, tools and briefings that turn new research into decisions your team can act on.",
+    browseTitle: "Latest Thinking",
+    topicsEyebrow: "Browse by Topic",
+    topicsTitle: ["Four Ways In"],
     seoTitle: "Insights · Jernigan & Associates",
     seoDescription:
-      "Research-backed articles, practical tools and real stories, written to help your teams grow and lead.",
+      "Articles, tools and briefings that turn new research into decisions your team can act on.",
   },
   latest: {
-    title: "Latest thinking",
-    featuredInLabel: "As featured in",
+    title: "Latest Thinking",
+    featuredInLabel: "As Featured In",
     featuredIn: [
       "NPR",
       "WNYC",

@@ -33,7 +33,7 @@ const OG_IMAGE = "/Jernigan_OG_1200x630.gif";
 export const metadata: Metadata = {
   title: "Jernigan & Associates",
   description:
-    "Psychological and educational consulting since 2008. Research led, culturally embedded work, built with your people.",
+    "Psychological and educational consulting since 2008. Jernigan & Associates turns psychological and educational science into systems that perform.",
   // The picture shown when a link to the site is shared. Pages set their own
   // title and description; all of them share this image.
   openGraph: {
